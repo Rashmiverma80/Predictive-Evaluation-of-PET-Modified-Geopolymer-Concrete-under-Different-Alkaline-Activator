@@ -65,7 +65,7 @@ st.set_page_config(
 
 def _init_state() -> None:
     defaults = {
-        "theme_mode": "Dark",
+        "dark_mode": False,
         "in_pet": 90.0,
         "in_ss": 96.25,
         "in_sp": 5.625,
@@ -90,12 +90,8 @@ def _set_days(day_val: int) -> None:
     st.session_state["in_days"] = int(day_val)
 
 
-def _toggle_theme() -> None:
-    st.session_state["theme_mode"] = "Light" if st.session_state["theme_mode"] == "Dark" else "Dark"
-
-
 _init_state()
-theme_mode = st.session_state["theme_mode"]
+theme_mode = "Dark" if st.session_state["dark_mode"] else "Light"
 inject_theme_css(theme_mode)
 palette = get_palette(theme_mode)
 
@@ -111,7 +107,17 @@ xai_npz = load_xai_precomputed()
 
 with st.sidebar:
     st.markdown(
-        '<div class="sidebar-section-label" style="margin-top:2px;">Quick Mix Presets</div>',
+        '<div class="sidebar-section-label" style="margin-top:2px;">Appearance</div>',
+        unsafe_allow_html=True,
+    )
+    st.toggle(
+        "Dark Mode",
+        key="dark_mode",
+        help="Switch between default Light publication theme and pure-black OLED Dark mode.",
+    )
+
+    st.markdown(
+        '<div class="sidebar-section-label">Quick Mix Presets</div>',
         unsafe_allow_html=True,
     )
     pc1, pc2 = st.columns(2)
@@ -238,7 +244,7 @@ with st.sidebar:
 # TOP HEADER BAR & THEME SWITCH
 # ---------------------------------------------------------------------------
 
-hdr_left, hdr_right = st.columns([4.6, 1.4], vertical_alignment="center")
+hdr_left, hdr_right = st.columns([4.2, 1.8], vertical_alignment="center")
 with hdr_left:
     st.markdown(
         """
@@ -253,17 +259,14 @@ with hdr_left:
         unsafe_allow_html=True,
     )
 with hdr_right:
-    tr1, tr2 = st.columns([1.8, 1.0], vertical_alignment="center")
-    with tr1:
-        st.markdown(
-            '<div class="sci-headline-badge" title="Headline Holdout Test Metrics">'
-            '<span class="sci-dot"></span>GWO-CatBoost &bull; R² 0.9982 &bull; 0.42 MPa'
-            '</div>',
-            unsafe_allow_html=True,
-        )
-    with tr2:
-        next_label = "Light Mode" if theme_mode == "Dark" else "Dark Mode"
-        st.button(next_label, on_click=_toggle_theme, use_container_width=True)
+    st.markdown(
+        '<div style="display:flex; justify-content:flex-end; align-items:center; width:100%;">'
+        '<div class="sci-headline-badge" title="Headline Holdout Test Metrics">'
+        '<span class="sci-dot"></span>GWO-CatBoost &bull; R² 0.9982 &bull; 0.42 MPa'
+        '</div>'
+        '</div>',
+        unsafe_allow_html=True,
+    )
 
 st.markdown(
     f'<div style="border-bottom:1px solid {palette["border"]}; margin:-4px 0 12px 0;"></div>',

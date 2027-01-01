@@ -106,11 +106,11 @@ MODEL_COLORS_LIGHT = {
 }
 
 
-def get_palette(mode: str = "Dark") -> dict:
+def get_palette(mode: str = "Light") -> dict:
     return DARK_PALETTE if mode == "Dark" else LIGHT_PALETTE
 
 
-def get_model_colors(mode: str = "Dark") -> dict[str, str]:
+def get_model_colors(mode: str = "Light") -> dict[str, str]:
     return MODEL_COLORS_DARK if mode == "Dark" else MODEL_COLORS_LIGHT
 
 
@@ -120,7 +120,7 @@ def hex_to_rgba(hex_color: str, alpha: float) -> str:
     return f"rgba({r}, {g}, {b}, {alpha:.3f})"
 
 
-def inject_theme_css(mode: str = "Dark") -> None:
+def inject_theme_css(mode: str = "Light") -> None:
     p = get_palette(mode)
     css = f"""
     <style>
@@ -481,6 +481,7 @@ def inject_theme_css(mode: str = "Dark") -> None:
     }}
     [data-testid="stRadio"] label p,
     [data-testid="stCheckbox"] label p,
+    [data-testid="stToggle"] label p,
     [data-testid="stSelectbox"] label p,
     [data-testid="stSlider"] label p {{
         color: var(--text) !important;
@@ -514,7 +515,7 @@ def inject_theme_css(mode: str = "Dark") -> None:
 
 def style_plotly(
     fig: go.Figure,
-    mode: str = "Dark",
+    mode: str = "Light",
     height: int = 390,
     title: str | None = None,
     margin: dict | None = None,

@@ -1,0 +1,731 @@
+{
+  "metadata": {
+    "n_samples": 192,
+    "n_mixes": 48,
+    "n_train": 152,
+    "n_train_mixes": 38,
+    "n_test": 40,
+    "n_test_mixes": 10,
+    "features": [
+      "PET",
+      "SS",
+      "SP",
+      "Curing Days"
+    ],
+    "target": "CS",
+    "fixed_baseline": {
+      "GGBS": 450.0,
+      "CA": 980.0,
+      "SH": 38.5
+    },
+    "coupling_rule": "PET + FA = 450 kg/m\u00b3",
+    "headline_model": "GWO-CatBoost",
+    "co_champion_model": "Optuna-Stacking",
+    "random_state": 42
+  },
+  "table1_descriptive": [
+    {
+      "Feature": "GGBS",
+      "Count": 192,
+      "Mean": 450.0,
+      "SD": 0.0,
+      "Min": 450.0,
+      "Q1": 450.0,
+      "Median": 450.0,
+      "Q3": 450.0,
+      "Max": 450.0,
+      "Skewness": 0.0
+    },
+    {
+      "Feature": "PET",
+      "Count": 192,
+      "Mean": 67.5,
+      "SD": 50.4431,
+      "Min": 0.0,
+      "Q1": 33.75,
+      "Median": 67.5,
+      "Q3": 101.25,
+      "Max": 135.0,
+      "Skewness": 0.0
+    },
+    {
+      "Feature": "FA",
+      "Count": 192,
+      "Mean": 382.5,
+      "SD": 50.4431,
+      "Min": 315.0,
+      "Q1": 348.75,
+      "Median": 382.5,
+      "Q3": 416.25,
+      "Max": 450.0,
+      "Skewness": 0.0
+    },
+    {
+      "Feature": "CA",
+      "Count": 192,
+      "Mean": 980.0,
+      "SD": 0.0,
+      "Min": 980.0,
+      "Q1": 980.0,
+      "Median": 980.0,
+      "Q3": 980.0,
+      "Max": 980.0,
+      "Skewness": 0.0
+    },
+    {
+      "Feature": "SH",
+      "Count": 192,
+      "Mean": 38.5,
+      "SD": 0.0,
+      "Min": 38.5,
+      "Q1": 38.5,
+      "Median": 38.5,
+      "Q3": 38.5,
+      "Max": 38.5,
+      "Skewness": 0.0
+    },
+    {
+      "Feature": "SS",
+      "Count": 192,
+      "Mean": 86.625,
+      "SD": 21.5784,
+      "Min": 57.75,
+      "Q1": 72.1875,
+      "Median": 86.625,
+      "Q3": 101.0625,
+      "Max": 115.5,
+      "Skewness": 0.0
+    },
+    {
+      "Feature": "SP",
+      "Count": 192,
+      "Mean": 5.625,
+      "SD": 0.921,
+      "Min": 4.5,
+      "Q1": 4.5,
+      "Median": 5.625,
+      "Q3": 6.75,
+      "Max": 6.75,
+      "Skewness": 0.0
+    },
+    {
+      "Feature": "Curing Days",
+      "Count": 192,
+      "Mean": 45.25,
+      "SD": 31.2212,
+      "Min": 7.0,
+      "Q1": 22.75,
+      "Median": 42.0,
+      "Q3": 64.5,
+      "Max": 90.0,
+      "Skewness": 0.2484
+    },
+    {
+      "Feature": "CS",
+      "Count": 192,
+      "Mean": 52.3985,
+      "SD": 10.1142,
+      "Min": 29.31,
+      "Q1": 45.1375,
+      "Median": 54.33,
+      "Q3": 60.3525,
+      "Max": 71.56,
+      "Skewness": -0.4557
+    }
+  ],
+  "table2_models": [
+    {
+      "Model": "Optuna-Stacking",
+      "Type": "Hybrid",
+      "Train_R2": 0.9928,
+      "Train_RMSE": 0.8591,
+      "Train_MAE": 0.6086,
+      "CV_R2": 0.9898,
+      "CV_RMSE": 1.0208,
+      "CV_MAE": 0.6907,
+      "Test_R2": 0.9946,
+      "Test_RMSE": 0.7308,
+      "Test_MAE": 0.6292,
+      "Test_MAPE (%)": 1.2914,
+      "Test_a20 (%)": 100.0,
+      "Time (s)": 153.65
+    },
+    {
+      "Model": "GWO-CatBoost",
+      "Type": "Hybrid",
+      "Train_R2": 0.9997,
+      "Train_RMSE": 0.1871,
+      "Train_MAE": 0.1451,
+      "CV_R2": 0.9875,
+      "CV_RMSE": 1.1327,
+      "CV_MAE": 0.6967,
+      "Test_R2": 0.9982,
+      "Test_RMSE": 0.4206,
+      "Test_MAE": 0.362,
+      "Test_MAPE (%)": 0.7556,
+      "Test_a20 (%)": 100.0,
+      "Time (s)": 84.14
+    },
+    {
+      "Model": "GBR",
+      "Type": "Baseline",
+      "Train_R2": 0.9984,
+      "Train_RMSE": 0.403,
+      "Train_MAE": 0.3132,
+      "CV_R2": 0.9815,
+      "CV_RMSE": 1.3769,
+      "CV_MAE": 0.9309,
+      "Test_R2": 0.9953,
+      "Test_RMSE": 0.6829,
+      "Test_MAE": 0.5523,
+      "Test_MAPE (%)": 1.1004,
+      "Test_a20 (%)": 100.0,
+      "Time (s)": 0.4
+    },
+    {
+      "Model": "XGB",
+      "Type": "Baseline",
+      "Train_R2": 0.9998,
+      "Train_RMSE": 0.137,
+      "Train_MAE": 0.1106,
+      "CV_R2": 0.977,
+      "CV_RMSE": 1.5355,
+      "CV_MAE": 0.8525,
+      "Test_R2": 0.9979,
+      "Test_RMSE": 0.4607,
+      "Test_MAE": 0.3606,
+      "Test_MAPE (%)": 0.6886,
+      "Test_a20 (%)": 100.0,
+      "Time (s)": 0.49
+    },
+    {
+      "Model": "LGBM",
+      "Type": "Baseline",
+      "Train_R2": 0.9915,
+      "Train_RMSE": 0.9354,
+      "Train_MAE": 0.6691,
+      "CV_R2": 0.9726,
+      "CV_RMSE": 1.6765,
+      "CV_MAE": 1.2303,
+      "Test_R2": 0.9795,
+      "Test_RMSE": 1.427,
+      "Test_MAE": 1.1053,
+      "Test_MAPE (%)": 2.2102,
+      "Test_a20 (%)": 100.0,
+      "Time (s)": 0.21
+    },
+    {
+      "Model": "CatB",
+      "Type": "Baseline",
+      "Train_R2": 0.9997,
+      "Train_RMSE": 0.1824,
+      "Train_MAE": 0.1452,
+      "CV_R2": 0.9673,
+      "CV_RMSE": 1.8302,
+      "CV_MAE": 1.0633,
+      "Test_R2": 0.9963,
+      "Test_RMSE": 0.6074,
+      "Test_MAE": 0.4665,
+      "Test_MAPE (%)": 0.9283,
+      "Test_a20 (%)": 100.0,
+      "Time (s)": 0.55
+    },
+    {
+      "Model": "BAG",
+      "Type": "Baseline",
+      "Train_R2": 0.9965,
+      "Train_RMSE": 0.5989,
+      "Train_MAE": 0.4829,
+      "CV_R2": 0.9439,
+      "CV_RMSE": 2.3971,
+      "CV_MAE": 1.8292,
+      "Test_R2": 0.9762,
+      "Test_RMSE": 1.5376,
+      "Test_MAE": 1.1816,
+      "Test_MAPE (%)": 2.3121,
+      "Test_a20 (%)": 100.0,
+      "Time (s)": 1.17
+    },
+    {
+      "Model": "RF",
+      "Type": "Baseline",
+      "Train_R2": 0.9965,
+      "Train_RMSE": 0.5959,
+      "Train_MAE": 0.4808,
+      "CV_R2": 0.9431,
+      "CV_RMSE": 2.4148,
+      "CV_MAE": 1.8428,
+      "Test_R2": 0.978,
+      "Test_RMSE": 1.4782,
+      "Test_MAE": 1.1514,
+      "Test_MAPE (%)": 2.2591,
+      "Test_a20 (%)": 100.0,
+      "Time (s)": 3.18
+    },
+    {
+      "Model": "DT",
+      "Type": "Baseline",
+      "Train_R2": 1.0,
+      "Train_RMSE": 0.0,
+      "Train_MAE": 0.0,
+      "CV_R2": 0.9333,
+      "CV_RMSE": 2.6143,
+      "CV_MAE": 1.9916,
+      "Test_R2": 0.9112,
+      "Test_RMSE": 2.9676,
+      "Test_MAE": 2.7537,
+      "Test_MAPE (%)": 5.371,
+      "Test_a20 (%)": 100.0,
+      "Time (s)": 0.02
+    },
+    {
+      "Model": "SVR",
+      "Type": "Baseline",
+      "Train_R2": 0.9637,
+      "Train_RMSE": 1.9275,
+      "Train_MAE": 1.3706,
+      "CV_R2": 0.9163,
+      "CV_RMSE": 2.9286,
+      "CV_MAE": 2.1179,
+      "Test_R2": 0.935,
+      "Test_RMSE": 2.5384,
+      "Test_MAE": 2.0196,
+      "Test_MAPE (%)": 4.0137,
+      "Test_a20 (%)": 100.0,
+      "Time (s)": 0.04
+    }
+  ],
+  "table3_hyperparameters": [
+    {
+      "Model": "GWO-CatBoost",
+      "Best_Inner_CV_RMSE": 0.98,
+      "Hyperparameters": {
+        "iterations": 768,
+        "learning_rate": 0.15,
+        "depth": 3,
+        "l2_leaf_reg": 3.1137904371221374,
+        "random_seed": 42
+      }
+    },
+    {
+      "Model": "Optuna-CatB",
+      "Best_Inner_CV_RMSE": 1.005,
+      "Hyperparameters": {
+        "iterations": 782,
+        "learning_rate": 0.14917381512277547,
+        "depth": 3,
+        "l2_leaf_reg": 3.00503997430486
+      }
+    },
+    {
+      "Model": "Optuna-XGB",
+      "Best_Inner_CV_RMSE": 0.8224,
+      "Hyperparameters": {
+        "n_estimators": 422,
+        "learning_rate": 0.14818164123078656,
+        "max_depth": 4,
+        "subsample": 0.8419430511002801,
+        "colsample_bytree": 0.71019629673191,
+        "reg_alpha": 0.0097732893200936,
+        "reg_lambda": 0.024519960118718424
+      }
+    },
+    {
+      "Model": "Optuna-LGBM",
+      "Best_Inner_CV_RMSE": 1.0122,
+      "Hyperparameters": {
+        "n_estimators": 561,
+        "learning_rate": 0.12597662833050358,
+        "max_depth": 2,
+        "num_leaves": 23,
+        "min_child_samples": 5,
+        "reg_alpha": 0.001662913117212586,
+        "reg_lambda": 0.06348741694202205
+      }
+    },
+    {
+      "Model": "Optuna-RF",
+      "Best_Inner_CV_RMSE": 2.2992,
+      "Hyperparameters": {
+        "n_estimators": 515,
+        "max_depth": 10,
+        "min_samples_split": 2,
+        "min_samples_leaf": 1
+      }
+    }
+  ],
+  "gwo_convergence": [
+    1.2001,
+    1.0805,
+    1.0322,
+    1.03,
+    1.03,
+    1.03,
+    1.0149,
+    1.0149,
+    1.0149,
+    1.0142,
+    1.0142,
+    1.0142,
+    0.98,
+    0.98,
+    0.98
+  ],
+  "ridge_weights": {
+    "CatB": 0.0,
+    "XGB": 0.9767,
+    "LGBM": 0.0295,
+    "RF": 0.0
+  },
+  "table4_stat_tests": [
+    {
+      "Comparison": "GWO-CatBoost vs. DT",
+      "Mean_AE_Head": 0.6967,
+      "Mean_AE_Other": 1.9916,
+      "Mean_Diff (Other - Head)": 1.295,
+      "Paired_t_stat": 13.2622,
+      "Paired_t_pval": 0.0,
+      "Wilcoxon_stat": 240.0,
+      "Wilcoxon_pval": 0.0,
+      "Significant (alpha=0.05)": "Yes"
+    },
+    {
+      "Comparison": "GWO-CatBoost vs. RF",
+      "Mean_AE_Head": 0.6967,
+      "Mean_AE_Other": 1.8428,
+      "Mean_Diff (Other - Head)": 1.1462,
+      "Paired_t_stat": 13.9192,
+      "Paired_t_pval": 0.0,
+      "Wilcoxon_stat": 582.0,
+      "Wilcoxon_pval": 0.0,
+      "Significant (alpha=0.05)": "Yes"
+    },
+    {
+      "Comparison": "GWO-CatBoost vs. BAG",
+      "Mean_AE_Head": 0.6967,
+      "Mean_AE_Other": 1.8292,
+      "Mean_Diff (Other - Head)": 1.1326,
+      "Paired_t_stat": 13.6819,
+      "Paired_t_pval": 0.0,
+      "Wilcoxon_stat": 600.0,
+      "Wilcoxon_pval": 0.0,
+      "Significant (alpha=0.05)": "Yes"
+    },
+    {
+      "Comparison": "GWO-CatBoost vs. SVR",
+      "Mean_AE_Head": 0.6967,
+      "Mean_AE_Other": 2.1179,
+      "Mean_Diff (Other - Head)": 1.4212,
+      "Paired_t_stat": 9.054,
+      "Paired_t_pval": 0.0,
+      "Wilcoxon_stat": 1264.0,
+      "Wilcoxon_pval": 0.0,
+      "Significant (alpha=0.05)": "Yes"
+    },
+    {
+      "Comparison": "GWO-CatBoost vs. LGBM",
+      "Mean_AE_Head": 0.6967,
+      "Mean_AE_Other": 1.2303,
+      "Mean_Diff (Other - Head)": 0.5337,
+      "Paired_t_stat": 7.6968,
+      "Paired_t_pval": 0.0,
+      "Wilcoxon_stat": 2097.0,
+      "Wilcoxon_pval": 0.0,
+      "Significant (alpha=0.05)": "Yes"
+    },
+    {
+      "Comparison": "GWO-CatBoost vs. CatB",
+      "Mean_AE_Head": 0.6967,
+      "Mean_AE_Other": 1.0633,
+      "Mean_Diff (Other - Head)": 0.3667,
+      "Paired_t_stat": 4.6839,
+      "Paired_t_pval": 0.0,
+      "Wilcoxon_stat": 2815.0,
+      "Wilcoxon_pval": 0.0,
+      "Significant (alpha=0.05)": "Yes"
+    },
+    {
+      "Comparison": "GWO-CatBoost vs. GBR",
+      "Mean_AE_Head": 0.6967,
+      "Mean_AE_Other": 0.9309,
+      "Mean_Diff (Other - Head)": 0.2342,
+      "Paired_t_stat": 5.7082,
+      "Paired_t_pval": 0.0,
+      "Wilcoxon_stat": 2979.0,
+      "Wilcoxon_pval": 0.0,
+      "Significant (alpha=0.05)": "Yes"
+    },
+    {
+      "Comparison": "GWO-CatBoost vs. XGB",
+      "Mean_AE_Head": 0.6967,
+      "Mean_AE_Other": 0.8525,
+      "Mean_Diff (Other - Head)": 0.1559,
+      "Paired_t_stat": 2.9985,
+      "Paired_t_pval": 0.0032,
+      "Wilcoxon_stat": 4697.0,
+      "Wilcoxon_pval": 0.0399,
+      "Significant (alpha=0.05)": "Yes"
+    },
+    {
+      "Comparison": "GWO-CatBoost vs. Optuna-Stacking",
+      "Mean_AE_Head": 0.6967,
+      "Mean_AE_Other": 0.6907,
+      "Mean_Diff (Other - Head)": -0.0059,
+      "Paired_t_stat": -0.1438,
+      "Paired_t_pval": 0.8858,
+      "Wilcoxon_stat": 5487.0,
+      "Wilcoxon_pval": 0.5475,
+      "Significant (alpha=0.05)": "No"
+    }
+  ],
+  "table5_conformal": [
+    {
+      "Model": "GWO-CatBoost",
+      "Nominal_Coverage (%)": 90,
+      "Empirical_Coverage (%)": 100.0,
+      "Half_Width_q (MPa)": 1.4615,
+      "Avg_Interval_Width (MPa)": 2.923,
+      "Coverage_Gap (%)": 10.0
+    },
+    {
+      "Model": "GWO-CatBoost",
+      "Nominal_Coverage (%)": 95,
+      "Empirical_Coverage (%)": 100.0,
+      "Half_Width_q (MPa)": 3.6535,
+      "Avg_Interval_Width (MPa)": 7.3071,
+      "Coverage_Gap (%)": 5.0
+    },
+    {
+      "Model": "Optuna-Stacking",
+      "Nominal_Coverage (%)": 90,
+      "Empirical_Coverage (%)": 97.5,
+      "Half_Width_q (MPa)": 1.4716,
+      "Avg_Interval_Width (MPa)": 2.9432,
+      "Coverage_Gap (%)": 7.5
+    },
+    {
+      "Model": "Optuna-Stacking",
+      "Nominal_Coverage (%)": 95,
+      "Empirical_Coverage (%)": 100.0,
+      "Half_Width_q (MPa)": 2.7451,
+      "Avg_Interval_Width (MPa)": 5.4903,
+      "Coverage_Gap (%)": 5.0
+    },
+    {
+      "Model": "XGB",
+      "Nominal_Coverage (%)": 90,
+      "Empirical_Coverage (%)": 100.0,
+      "Half_Width_q (MPa)": 1.5751,
+      "Avg_Interval_Width (MPa)": 3.1501,
+      "Coverage_Gap (%)": 10.0
+    },
+    {
+      "Model": "XGB",
+      "Nominal_Coverage (%)": 95,
+      "Empirical_Coverage (%)": 100.0,
+      "Half_Width_q (MPa)": 5.3125,
+      "Avg_Interval_Width (MPa)": 10.625,
+      "Coverage_Gap (%)": 5.0
+    },
+    {
+      "Model": "GBR",
+      "Nominal_Coverage (%)": 90,
+      "Empirical_Coverage (%)": 100.0,
+      "Half_Width_q (MPa)": 1.9238,
+      "Avg_Interval_Width (MPa)": 3.8476,
+      "Coverage_Gap (%)": 10.0
+    },
+    {
+      "Model": "GBR",
+      "Nominal_Coverage (%)": 95,
+      "Empirical_Coverage (%)": 100.0,
+      "Half_Width_q (MPa)": 3.3818,
+      "Avg_Interval_Width (MPa)": 6.7636,
+      "Coverage_Gap (%)": 5.0
+    },
+    {
+      "Model": "CatB",
+      "Nominal_Coverage (%)": 90,
+      "Empirical_Coverage (%)": 100.0,
+      "Half_Width_q (MPa)": 2.0752,
+      "Avg_Interval_Width (MPa)": 4.1504,
+      "Coverage_Gap (%)": 10.0
+    },
+    {
+      "Model": "CatB",
+      "Nominal_Coverage (%)": 95,
+      "Empirical_Coverage (%)": 100.0,
+      "Half_Width_q (MPa)": 5.434,
+      "Avg_Interval_Width (MPa)": 10.868,
+      "Coverage_Gap (%)": 5.0
+    }
+  ],
+  "table6_subgroups": [
+    {
+      "Factor": "PET",
+      "Level": 0.0,
+      "n_Test": 16,
+      "Mean_Actual_CS": 46.2481,
+      "Mean_Pred_CS": 46.2986,
+      "RMSE (MPa)": 0.4938,
+      "MAE (MPa)": 0.4492,
+      "MAPE (%)": 1.043
+    },
+    {
+      "Factor": "PET",
+      "Level": 45.0,
+      "n_Test": 8,
+      "Mean_Actual_CS": 53.4,
+      "Mean_Pred_CS": 53.3624,
+      "RMSE (MPa)": 0.3772,
+      "MAE (MPa)": 0.3352,
+      "MAPE (%)": 0.6391
+    },
+    {
+      "Factor": "PET",
+      "Level": 90.0,
+      "n_Test": 4,
+      "Mean_Actual_CS": 61.4975,
+      "Mean_Pred_CS": 61.2681,
+      "RMSE (MPa)": 0.4544,
+      "MAE (MPa)": 0.3926,
+      "MAPE (%)": 0.653
+    },
+    {
+      "Factor": "PET",
+      "Level": 135.0,
+      "n_Test": 12,
+      "Mean_Actual_CS": 57.4358,
+      "Mean_Pred_CS": 57.3941,
+      "RMSE (MPa)": 0.3174,
+      "MAE (MPa)": 0.2533,
+      "MAPE (%)": 0.4845
+    },
+    {
+      "Factor": "SS",
+      "Level": 57.75,
+      "n_Test": 4,
+      "Mean_Actual_CS": 44.6975,
+      "Mean_Pred_CS": 44.2218,
+      "RMSE (MPa)": 0.4925,
+      "MAE (MPa)": 0.4757,
+      "MAPE (%)": 1.1388
+    },
+    {
+      "Factor": "SS",
+      "Level": 77.0,
+      "n_Test": 8,
+      "Mean_Actual_CS": 50.4812,
+      "Mean_Pred_CS": 50.7336,
+      "RMSE (MPa)": 0.5259,
+      "MAE (MPa)": 0.4543,
+      "MAPE (%)": 1.0008
+    },
+    {
+      "Factor": "SS",
+      "Level": 96.25,
+      "n_Test": 16,
+      "Mean_Actual_CS": 56.1344,
+      "Mean_Pred_CS": 56.2192,
+      "RMSE (MPa)": 0.4382,
+      "MAE (MPa)": 0.3775,
+      "MAPE (%)": 0.7276
+    },
+    {
+      "Factor": "SS",
+      "Level": 115.5,
+      "n_Test": 12,
+      "Mean_Actual_CS": 51.8,
+      "Mean_Pred_CS": 51.6013,
+      "RMSE (MPa)": 0.2614,
+      "MAE (MPa)": 0.2419,
+      "MAPE (%)": 0.5019
+    },
+    {
+      "Factor": "SP",
+      "Level": 4.5,
+      "n_Test": 24,
+      "Mean_Actual_CS": 53.3596,
+      "Mean_Pred_CS": 53.4801,
+      "RMSE (MPa)": 0.4669,
+      "MAE (MPa)": 0.4087,
+      "MAPE (%)": 0.8387
+    },
+    {
+      "Factor": "SP",
+      "Level": 5.625,
+      "n_Test": 16,
+      "Mean_Actual_CS": 51.36,
+      "Mean_Pred_CS": 51.1222,
+      "RMSE (MPa)": 0.3395,
+      "MAE (MPa)": 0.2919,
+      "MAPE (%)": 0.631
+    },
+    {
+      "Factor": "Curing Days",
+      "Level": 7.0,
+      "n_Test": 10,
+      "Mean_Actual_CS": 39.216,
+      "Mean_Pred_CS": 39.2182,
+      "RMSE (MPa)": 0.4734,
+      "MAE (MPa)": 0.4464,
+      "MAPE (%)": 1.1822
+    },
+    {
+      "Factor": "Curing Days",
+      "Level": 28.0,
+      "n_Test": 10,
+      "Mean_Actual_CS": 53.446,
+      "Mean_Pred_CS": 53.2712,
+      "RMSE (MPa)": 0.4918,
+      "MAE (MPa)": 0.4165,
+      "MAPE (%)": 0.8027
+    },
+    {
+      "Factor": "Curing Days",
+      "Level": 56.0,
+      "n_Test": 10,
+      "Mean_Actual_CS": 57.612,
+      "Mean_Pred_CS": 57.6646,
+      "RMSE (MPa)": 0.3333,
+      "MAE (MPa)": 0.2703,
+      "MAPE (%)": 0.4913
+    },
+    {
+      "Factor": "Curing Days",
+      "Level": 90.0,
+      "n_Test": 10,
+      "Mean_Actual_CS": 59.965,
+      "Mean_Pred_CS": 59.9939,
+      "RMSE (MPa)": 0.3611,
+      "MAE (MPa)": 0.3147,
+      "MAPE (%)": 0.5464
+    }
+  ],
+  "table7_shap_global": [
+    {
+      "Rank": 1,
+      "Feature": "Curing Days",
+      "Mean_Abs_SHAP (MPa)": 6.8736,
+      "Relative_Importance (%)": 48.7708
+    },
+    {
+      "Rank": 2,
+      "Feature": "SS",
+      "Mean_Abs_SHAP (MPa)": 3.1792,
+      "Relative_Importance (%)": 22.5572
+    },
+    {
+      "Rank": 3,
+      "Feature": "PET",
+      "Mean_Abs_SHAP (MPa)": 3.146,
+      "Relative_Importance (%)": 22.3221
+    },
+    {
+      "Rank": 4,
+      "Feature": "SP",
+      "Mean_Abs_SHAP (MPa)": 0.8949,
+      "Relative_Importance (%)": 6.3499
+    }
+  ]
+}

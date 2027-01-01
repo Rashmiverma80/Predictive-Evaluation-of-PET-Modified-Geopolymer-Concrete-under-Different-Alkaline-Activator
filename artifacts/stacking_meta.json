@@ -1,0 +1,69 @@
+{
+  "meta_mode": "locked_ridge_weights_oof_intercept",
+  "active_learners": [
+    "XGB",
+    "LGBM"
+  ],
+  "weights": {
+    "XGB": 0.9767,
+    "LGBM": 0.0295
+  },
+  "intercept": -0.6288236876356489,
+  "locked_weights_all": {
+    "CatB": 0.0,
+    "XGB": 0.9767,
+    "LGBM": 0.0295,
+    "RF": 0.0
+  },
+  "conformal_half_widths": {
+    "GWO-CatBoost": {
+      "90": 1.4615,
+      "95": 3.6535
+    },
+    "Optuna-Stacking": {
+      "90": 1.4716,
+      "95": 2.7451
+    }
+  },
+  "conformal_empirical_coverage": {
+    "GWO-CatBoost": {
+      "90": 100.0,
+      "95": 100.0
+    },
+    "Optuna-Stacking": {
+      "90": 97.5,
+      "95": 100.0
+    }
+  },
+  "feature_stats": {
+    "PET": {
+      "mean": 67.5,
+      "std": 50.44306312865077,
+      "min": 0.0,
+      "max": 135.0
+    },
+    "SS": {
+      "mean": 86.625,
+      "std": 21.578421449478387,
+      "min": 57.75,
+      "max": 115.5
+    },
+    "SP": {
+      "mean": 5.625,
+      "std": 0.9209601181739716,
+      "min": 4.5,
+      "max": 6.75
+    },
+    "Curing Days": {
+      "mean": 45.25,
+      "std": 31.22121711121716,
+      "min": 7.0,
+      "max": 90.0
+    }
+  },
+  "fixed_baseline": {
+    "GGBS": 450.0,
+    "CA": 980.0,
+    "SH": 38.5
+  }
+}
